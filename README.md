@@ -49,22 +49,24 @@ Before coding, the project was architected as a modular system—similar to how 
 This demonstrates clean separation of concerns and scalable design.
 
 ### Proposed File Structure
+```text
 spacex/
 │
-├── spacex.py
+├── spacex.py                # Entry point: run with `python spacex.py ...`
 │
 └── spacex_cli/
-├── init.py
-├── main.py
-├── cli.py
-├── config.py
-├── logging_utils.py
-├── errors.py
-├── api.py
-├── cache.py
-├── data_loader.py
-├── filters.py
-└── actions.py
+    ├── __init__.py
+    ├── main.py              # Orchestrates CLI flow and top-level error handling
+    ├── cli.py               # Argument parsing using argparse
+    ├── config.py            # Configuration constants (API URL, YEAR, TIMEOUT, etc.)
+    ├── logging_utils.py     # Logging configuration (verbose vs normal)
+    ├── errors.py            # Custom ApiError exception
+    ├── api.py               # API call logic + retry and validation
+    ├── cache.py             # Cache load/save helpers and directory handling
+    ├── data_loader.py       # get_launch_data: decides between cache vs API
+    ├── filters.py           # Date parsing and filtering launches by year
+    └── actions.py           # Report actions: report, payloads, launchpads
+```
 
 
 ### Module Responsibilities
@@ -115,9 +117,12 @@ The functionality is consolidated into one file, but the design is informed by m
 ---
 
 ## Usage Examples
-```python spacex.py --action report```
-```python spacex.py --action payloads -v```
-```python spacex.py --action launchpads --refresh --cache .cache/launches.json```
+
+```bash
+python spacex.py --action report
+python spacex.py --action payloads
+python spacex.py --action launchpads
+```
 
 
 ---
@@ -129,5 +134,6 @@ The functionality is consolidated into one file, but the design is informed by m
 | `--verbose` | Enable debug logging |
 | `--refresh` | Ignore cache and re-fetch |
 | `--cache PATH` | Custom cache file path |
+
 
 ---
